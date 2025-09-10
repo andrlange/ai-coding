@@ -1,0 +1,68 @@
+NO LICENSE
+
+This project is provided without any license. All rights are reserved by the author(s).
+
+This means:
+- You cannot use, copy, modify, or distribute this code without explicit permission
+- The code is provided for reference and educational purposes only
+- No warranty or support is provided
+
+THIRD-PARTY LIBRARIES
+
+This project uses the following third-party libraries, each with their own licensing terms:
+
+Spring Framework and Spring Boot
+--------------------------------
+Copyright (c) 2002-2025 Broadcom, Inc.
+Licensed under the Apache License, Version 2.0
+https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt
+
+Spring Boot components used:
+- spring-boot-starter-web: Apache 2.0
+- spring-boot-starter-validation: Apache 2.0
+- spring-boot-starter-test: Apache 2.0
+
+Vaadin Flow
+-----------
+Copyright (c) 2000-2025 Vaadin Ltd.
+Licensed under the Apache License, Version 2.0 (Commercial licenses also available)
+https://github.com/vaadin/flow/blob/main/LICENSE
+
+Vaadin components used:
+- vaadin-spring-boot-starter: Apache 2.0 / Commercial
+- vaadin-bom: Apache 2.0 / Commercial
+
+Note: Vaadin offers both open-source (Apache 2.0) and commercial licenses.
+The commercial license may be required for certain use cases.
+See: https://vaadin.com/pricing
+
+CommonMark Java
+---------------
+Copyright (c) 2015-2025 Atlassian Pty Ltd and others
+Licensed under the BSD 2-Clause License
+https://github.com/commonmark/commonmark-java/blob/main/LICENSE.txt
+
+Maven Dependencies
+------------------
+All Maven dependencies maintain their original licensing terms.
+See individual dependency licenses for specific terms and conditions.
+
+Java Runtime
+------------
+This project requires Java 21, which is licensed under the Oracle No-Fee Terms 
+and Conditions (NFTC) or OpenJDK GPL v2 with Classpath Exception, depending on 
+the implementation used.
+
+DISCLAIMER
+
+All trademarks belong to their respective owners.
+
+The third-party libraries listed above retain their original licenses and terms.
+Users must comply with the licensing terms of all dependencies when using this project.
+
+For questions about licensing, please consult the original license texts of 
+the respective libraries or seek legal advice.
+
+Generated using Claude Code - An AI assistant by Anthropic
+This code was generated through AI assistance but remains subject to the 
+licensing terms specified above.

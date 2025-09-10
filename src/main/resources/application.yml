@@ -1,0 +1,22 @@
+# Application Configuration
+spring:
+  application:
+    name: ai-coding-agent-manager
+
+server:
+  port: ${PORT:8080}
+
+# Markdown Files Configuration
+app:
+  markdown:
+    directory: ./markdown-files
+
+# Vaadin Configuration
+vaadin:
+  allowed-packages: cool.cfapps.aicoding
+
+# Logging Configuration
+logging:
+  level:
+    cool.cfapps.aicoding: DEBUG
+    root: INFO

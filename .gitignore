@@ -1,0 +1,12 @@
+/.fastRequest/
+/.idea/
+/node_modules/
+/src/main/frontend/generated/
+/target/
+/.claude/
+package.json
+package-lock.json
+tsconfig.json
+types.d.ts
+vite.config.ts
+vite.generated.ts
