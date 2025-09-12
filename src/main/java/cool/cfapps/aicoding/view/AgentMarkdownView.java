@@ -1,5 +1,6 @@
 package cool.cfapps.aicoding.view;
 
+import com.vaadin.flow.component.markdown.Markdown;
 import cool.cfapps.aicoding.model.AgentMarkdownFile;
 import cool.cfapps.aicoding.model.AgentType;
 import cool.cfapps.aicoding.service.MarkdownService;
@@ -21,8 +22,6 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
-import org.commonmark.parser.Parser;
-import org.commonmark.renderer.html.HtmlRenderer;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -39,7 +38,6 @@ public class AgentMarkdownView extends VerticalLayout {
     private Grid<AgentMarkdownFile> grid;
     private TextField searchField;
 
-    @Autowired
     public AgentMarkdownView(MarkdownService markdownService) {
         this.markdownService = markdownService;
         setSizeFull();
@@ -118,34 +116,25 @@ public class AgentMarkdownView extends VerticalLayout {
             .set("flex", "1")
             .set("overflow", "auto")
             .set("padding", "var(--lumo-space-m)");
-            
-        Div previewContent = new Div();
-        previewContent.addClassName("markdown-preview");
-        previewContent.getStyle()
-            .set("padding", "var(--lumo-space-m)")
-            .set("background", "var(--lumo-contrast-5pct)")
-            .set("border", "1px solid var(--lumo-contrast-20pct)")
-            .set("border-radius", "var(--lumo-border-radius-m)")
-            .set("min-height", "100%");
-            
-        contentDiv.add(previewContent);
 
-        // Convert markdown to HTML
-        try {
-            Parser parser = Parser.builder().build();
-            HtmlRenderer renderer = HtmlRenderer.builder().build();
-            String htmlContent = renderer.render(parser.parse(markdownContent));
-            previewContent.getElement().setProperty("innerHTML", htmlContent);
-        } catch (Exception e) {
-            previewContent.setText("Error rendering markdown: " + e.getMessage());
-        }
+        Markdown markdown = new Markdown(markdownContent);
+        markdown.addClassName("markdown-preview");
+        markdown.getStyle()
+                .set("padding", "var(--lumo-space-m)")
+                .set("background", "var(--lumo-contrast-5pct)")
+                .set("border", "1px solid var(--lumo-contrast-20pct)")
+                .set("border-radius", "var(--lumo-border-radius-m)")
+                .set("min-height", "100%");
+
+        contentDiv.add(markdown);
+
 
         // Fixed footer with close button
         Div footerDiv = new Div();
         footerDiv.getStyle()
             .set("flex-shrink", "0")
             .set("padding", "var(--lumo-space-m)")
-            .set("border-top", "1px solid var(--lumo-contrast-20pct)")
+            //.set("border-top", "1px solid var(--lumo-contrast-20pct)")
             .set("background", "var(--lumo-base-color)")
             .set("display", "flex")
             .set("justify-content", "flex-end");
